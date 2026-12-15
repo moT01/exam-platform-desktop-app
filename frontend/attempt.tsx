@@ -22,7 +22,26 @@ export function useAttempt() {
   return attempt;
 }
 
-export function AttemptProvider({ children }: { children: ReactNode }) {
+const MOCK_EXAM: View = {
+  page: "exam",
+  prompt: "Which HTML element is used for the largest heading?",
+};
+
+export const AttemptProvider = __MOCK_EXAM__ ? MockAttemptProvider : NativeAttemptProvider;
+
+function MockAttemptProvider({ children }: { children: ReactNode }) {
+  const [view, setView] = useState<View>(MOCK_EXAM);
+
+  async function run(action: Action) {
+    setView(action === "start" ? MOCK_EXAM : { page: "ready" });
+  }
+
+  return (
+    <AttemptContext.Provider value={{ view, busy: false, run }}>{children}</AttemptContext.Provider>
+  );
+}
+
+function NativeAttemptProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<View>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

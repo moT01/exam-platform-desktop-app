@@ -15,6 +15,11 @@ export default defineConfig(({ mode }) => {
     );
   }
 
+  const mockExam = env.MOCK_EXAM === "true";
+  if (mockExam && environment !== "development") {
+    throw new Error("MOCK_EXAM requires ENVIRONMENT=development.");
+  }
+
   return {
     plugins: [
       tanstackRouter({
@@ -39,6 +44,7 @@ export default defineConfig(({ mode }) => {
     define: {
       __APP_VERSION__: JSON.stringify(env.npm_package_version),
       __ENVIRONMENT__: JSON.stringify(environment),
+      __MOCK_EXAM__: JSON.stringify(mockExam),
     },
   };
 });

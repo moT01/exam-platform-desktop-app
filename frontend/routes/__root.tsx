@@ -1,5 +1,5 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { AttemptProvider } from "../attempt";
 import { UpdateGate } from "../update";
 
@@ -54,16 +54,18 @@ function SettingsMenu() {
   );
 }
 
+const Gate = __MOCK_EXAM__ ? Fragment : UpdateGate;
+
 function RootLayout() {
   return (
     <>
       <SettingsMenu />
       <main>
-        <UpdateGate>
+        <Gate>
           <AttemptProvider>
             <Outlet />
           </AttemptProvider>
-        </UpdateGate>
+        </Gate>
       </main>
     </>
   );

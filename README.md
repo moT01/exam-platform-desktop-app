@@ -58,6 +58,7 @@ All except `RUST_LOG` are read at build time: the process environment first, the
 | `SENTRY_DSN`   | unless `ENVIRONMENT=development` | empty                                   | Process environment, `.env` | Sentry project DSN, baked in with `env!`. Empty disables Sentry in development.  |
 | `AUTH_API_URL` | unless `ENVIRONMENT=development` | `http://127.0.0.1:13001` in development | Process environment, `.env` | Auth API origin, baked into the native app by `build.rs`. Must match deployment. |
 | `RUST_LOG`     | no                               | `info`                                  | Process environment         | Read at runtime. Filters what reaches stdout (development) and Sentry.           |
+| `MOCK_EXAM`    | no                               | `false`                                 | Process environment, `.env` | `true` opens a sample exam without aAPI or a launch link. Development only.      |
 
 The web app opens `fcc-exam-platform://<auth-api-host>/connect?code=<one-time-code>`. The native app validates the host against its build configuration and exchanges the code only at its configured API. The browser button opens `http://127.0.0.1:13003` in development, `https://exam-platform.freecodecamp.dev` in staging, or `https://exam-platform.freecodecamp.org` in production.
 
