@@ -3,6 +3,32 @@
   --background: light-dark(#fff, #0a0a23);
   --foreground: light-dark(#0a0a23, #fff);
   --muted: light-dark(#edf2f7, rgb(255 255 255 / 16%));
+
+  --secondary-background: light-dark(#f5f6f7, #1b1b32);
+  --tertiary-background: light-dark(#dfdfe2, #2a2a40);
+  --quaternary-background: light-dark(#d0d0d5, #3b3b4f);
+  --secondary-color: light-dark(#1b1b32, #f5f6f7);
+  --tertiary-color: light-dark(#2a2a40, #dfdfe2);
+  --quaternary-color: light-dark(#3b3b4f, #d0d0d5);
+
+  --highlight-color: light-dark(#002ead, #99c9ff);
+  --highlight-background: light-dark(#99c9ff, #002ead);
+  --selection-color: light-dark(rgb(0 46 173 / 30%), rgb(153 201 255 / 30%));
+  --success-color: light-dark(#00471b, #acd157);
+  --success-background: light-dark(#acd157, #00471b);
+  --danger-color: light-dark(#850000, #ffadad);
+  --danger-background: light-dark(#ffadad, #850000);
+  --yellow-color: light-dark(#4d3800, #ffc300);
+  --yellow-background: light-dark(#ffc300, #4d3800);
+  --purple-color: light-dark(#5a01a7, #dbb8ff);
+  --purple-background: light-dark(#dbb8ff, #5a01a7);
+
+  --yellow-gold: #ffbf00;
+  --focus-outline-color: #198eee;
+
+  --font-family-sans-serif:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-family-monospace: "Fira Mono", Menlo, Consolas, monospace;
 }
 
 :root[data-theme="light"] {
@@ -17,9 +43,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font:
-    1.125rem/1.5 system-ui,
-    sans-serif;
+  font: 1.125rem/1.5 var(--font-family-sans-serif);
 }
 
 .menu-button {
@@ -136,7 +160,7 @@ dialog label:hover {
 }
 
 button:focus-visible {
-  outline: 2px solid light-dark(#3182ce, #90cdf4);
+  outline: 2px solid var(--focus-outline-color);
   outline-offset: 2px;
 }
 
