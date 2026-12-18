@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200"
+     role="img" aria-label="A birthday cake">
+  <title>A birthday cake</title>
+  <style>
+    .bg { fill: #f5f6f7; } .edge { stroke: #858591; } .what { fill: #1b1b32; }
+    .tag, .name { fill: #858591; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1b1b32; } .what { fill: #f5f6f7; }
+    }
+    .what { font: 600 17px Lato, system-ui, sans-serif; text-anchor: middle; }
+    .tag { font: 700 10px ui-monospace, monospace; letter-spacing: .12em; }
+    .name { font: 10px ui-monospace, monospace; }
+  </style>
+  <rect class="bg" width="320" height="200" rx="6"/>
+  <rect class="bg edge" x="4" y="4" width="312" height="192" rx="5"
+        fill="none" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="160.0" y="100" class="what">A birthday cake</text>
+  <text class="tag" x="14" y="24">PLACEHOLDER</text>
+  <text class="name" x="14" y="186">cake.svg</text>
+</svg>
