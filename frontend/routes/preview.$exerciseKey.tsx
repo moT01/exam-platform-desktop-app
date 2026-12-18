@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Media } from "../components/media";
+import { TaskView } from "../components/tasks";
 import { fixtures } from "../exercise-fixtures";
+import "./preview.css";
 
 export const Route = createFileRoute("/preview/$exerciseKey")({
   component: PreviewExercise,
@@ -16,7 +18,9 @@ function PreviewExercise() {
 
   return (
     <>
-      <Link to="/">&larr; Back to all exercises</Link>
+      <Link to="/" className="back-link">
+        &larr; Back to all exercises
+      </Link>
       <h1>{exercise.title}</h1>
       <p>{exercise.instructions}</p>
       {exercise.stimuli.map((media, i) => (
@@ -24,8 +28,7 @@ function PreviewExercise() {
       ))}
       {exercise.tasks.map((task, i) => (
         <div key={i}>
-          {task.prompt && <Media media={task.prompt} />}
-          <p>[{task.type} — interactive UI not built yet]</p>
+          <TaskView task={task} />
         </div>
       ))}
     </>
