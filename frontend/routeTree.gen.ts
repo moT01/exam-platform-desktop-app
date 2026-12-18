@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExamRouteImport } from './routes/exam'
+import { Route as PreviewExerciseKeyRouteImport } from './routes/preview.$exerciseKey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ExamRoute = ExamRouteImport.update({
   path: '/exam',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewExerciseKeyRoute = PreviewExerciseKeyRouteImport.update({
+  id: '/preview/$exerciseKey',
+  path: '/preview/$exerciseKey',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/exam': typeof ExamRoute
+  '/preview/$exerciseKey': typeof PreviewExerciseKeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/exam': typeof ExamRoute
+  '/preview/$exerciseKey': typeof PreviewExerciseKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/exam': typeof ExamRoute
+  '/preview/$exerciseKey': typeof PreviewExerciseKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/exam'
+  fullPaths: '/' | '/exam' | '/preview/$exerciseKey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/exam'
-  id: '__root__' | '/' | '/exam'
+  to: '/' | '/exam' | '/preview/$exerciseKey'
+  id: '__root__' | '/' | '/exam' | '/preview/$exerciseKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExamRoute: typeof ExamRoute
+  PreviewExerciseKeyRoute: typeof PreviewExerciseKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preview/$exerciseKey': {
+      id: '/preview/$exerciseKey'
+      path: '/preview/$exerciseKey'
+      fullPath: '/preview/$exerciseKey'
+      preLoaderRoute: typeof PreviewExerciseKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExamRoute: ExamRoute,
+  PreviewExerciseKeyRoute: PreviewExerciseKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

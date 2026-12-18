@@ -468,6 +468,13 @@ export const fixtures: Record<string, UserExercise> = {
     instructions: "Write about your favorite season. Use 3 to 5 simple sentences.",
     tags: [],
     stimuli: [text("Write about your favorite season and why you like it...")],
-    tasks: [{ type: "text_area", placeholder: "Write your response here..." }],
+    tasks: [
+      {
+        type: "text_area",
+        prompt: text("Write about your favorite season."),
+        min_words: 15,
+        placeholder: "Write your response here...",
+      },
+    ],
   },
 };

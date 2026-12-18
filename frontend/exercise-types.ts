@@ -103,3 +103,7 @@ export type UserExercise = {
   stimuli: Media[];
   tasks: Task[];
 };
+
+export function taskTypes(tasks: Task[]): string[] {
+  return [...new Set(tasks.map((task) => task.type))];
+}
